@@ -1,7 +1,6 @@
 use sdl2::pixels::Color;
 
 pub const WINDOW_SIZE: u32 = 800;
-pub const ROAD_WIDTH: i32 = 120;
 pub const LANE_WIDTH: i32 = 60;
 pub const INTERSECTION_START: f64 = 340.0; 
 pub const INTERSECTION_END: f64 = 460.0;   
