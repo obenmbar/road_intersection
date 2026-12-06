@@ -52,7 +52,7 @@ impl TrafficController {
         let allowed_duration = if current_queue >= capacity {
             Duration::from_secs(5) 
         } else {
-            Duration::from_secs(3) // الحالة العادية
+            Duration::from_secs(3) 
         };
 
         let elapsed = self.last_switch.elapsed();

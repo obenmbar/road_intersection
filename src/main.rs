@@ -10,7 +10,7 @@ use sdl2::keyboard::Keycode;
 use std::collections::HashMap;
 use std::time::Duration;
 use traffic::TrafficController;
-use vehicle::{update_vehicles, Vehicle};
+use vehicle::{Vehicle, update_vehicles};
 
 fn main() -> Result<(), String> {
     let sdl_context = sdl2::init()?;
@@ -18,7 +18,6 @@ fn main() -> Result<(), String> {
 
     let window = video_subsystem
         .window("Road Intersection Simulation", WINDOW_SIZE, WINDOW_SIZE)
-        .position_centered()
         .build()
         .map_err(|e| e.to_string())?;
 
@@ -44,10 +43,10 @@ fn main() -> Result<(), String> {
                     keycode: Some(key), ..
                 } => {
                     let spawn_dir = match key {
-                        Keycode::Up => Some(Direction::South),    
-                        Keycode::Down => Some(Direction::North), 
-                        Keycode::Right => Some(Direction::West),  
-                        Keycode::Left => Some(Direction::East),   
+                        Keycode::Up => Some(Direction::South),
+                        Keycode::Down => Some(Direction::North),
+                        Keycode::Right => Some(Direction::West),
+                        Keycode::Left => Some(Direction::East),
                         Keycode::R => {
                             let idx = rand::thread_rng().gen_range(0..4);
                             Some(Direction::ALL[idx])
@@ -65,7 +64,6 @@ fn main() -> Result<(), String> {
             }
         }
 
-       
         let mut queues: HashMap<Direction, usize> = HashMap::new();
         for dir in Direction::ALL {
             queues.insert(dir, 0);
@@ -82,7 +80,7 @@ fn main() -> Result<(), String> {
         update_vehicles(&mut vehicles, &controller.lights);
         render::draw_scene(&mut canvas, &vehicles, &controller.lights);
 
-        std::thread::sleep(Duration::from_millis(16)); 
+        std::thread::sleep(Duration::from_millis(16));
     }
 
     Ok(())
